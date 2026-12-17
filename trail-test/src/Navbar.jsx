@@ -17,9 +17,19 @@ import sidebar_submenu from "./assets/sidebar_submenu.svg";
 import sidebar_profile from "./assets/sidebar_profile.svg";
 import sk_flag from './assets/flag-sk.svg';
 import gb_flag from './assets/flag-gb.svg';
+import es_flag from './assets/flag-es.svg';
+import cs_flag from './assets/flag-cz.svg';
 
 const cookies = new Cookies();
 //const token = cookies.get("SESSION_TOKEN");
+
+const languages = [
+  { code: 'en', name: 'English', flag: gb_flag },
+  { code: 'sk', name: 'Slovenčina', flag: sk_flag },
+  { code: 'cs', name: 'Čeština', flag: cs_flag },
+  { code: 'es', name: 'Español', flag: es_flag },
+];
+
 
 function Navbar() {
 
@@ -61,7 +71,7 @@ function Navbar() {
   }
 
   const getFlag = (lang) => {
-    return lang === 'en' ? gb_flag : sk_flag;
+    return languages.find(language => language.code === lang)?.flag ?? gb_flag;
   };
 
   const [token, setToken] = useState(cookies.get("SESSION_TOKEN"));
@@ -158,6 +168,8 @@ function Navbar() {
           <Dropdown.Menu>
             <Dropdown.Item onClick={() => handleLanguageChange('en')} className="d-flex align-items-center"><img src={gb_flag} width="20px" className="me-2" alt="English Flag" /> English</Dropdown.Item>
             <Dropdown.Item onClick={() => handleLanguageChange('sk')} className="d-flex align-items-center"><img src={sk_flag} width="20px" className="me-2" alt="Slovak Flag" /> Slovak</Dropdown.Item>
+            <Dropdown.Item onClick={() => handleLanguageChange('cs')} className="d-flex align-items-center"><img src={cs_flag} width="20px" className="me-2" alt="Czech Flag" /> Czech</Dropdown.Item>
+            <Dropdown.Item onClick={() => handleLanguageChange('es')} className="d-flex align-items-center"><img src={es_flag} width="20px" className="me-2" alt="Spanish Flag" /> Spanish</Dropdown.Item>
           </Dropdown.Menu>
         </Dropdown>
         <a href={`${basePath}/profile`} className="text-decoration-none ">

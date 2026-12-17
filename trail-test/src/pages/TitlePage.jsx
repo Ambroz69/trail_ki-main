@@ -35,6 +35,8 @@ import teta from "../../src/assets/teta.png";
 import hamburger from "../../src/assets/hamburger.svg";
 import trail_experience_sk from "../../src/assets/trail_experience_sk.svg";
 import trail_experience_en from "../../src/assets/trail_experience_en.svg";
+import trail_experience_es from "../../src/assets/trail_experience_es.svg";
+import trail_experience_cs from "../../src/assets/trail_experience_cs.svg";
 import trails_available from "../../src/assets/trails_available.svg";
 import users from "../../src/assets/users.svg";
 import reviews from "../../src/assets/reviews.svg";
@@ -43,6 +45,8 @@ import snek_users from "../../src/assets/snek_users.svg";
 import snek_reviews from "../../src/assets/snek_reviews.svg";
 import community_stonks_sk from "../../src/assets/community_stonks_sk.svg";
 import community_stonks_en from "../../src/assets/community_stonks_en.svg";
+import community_stonks_es from "../../src/assets/community_stonks_es.svg";
+import community_stonks_cs from "../../src/assets/community_stonks_cs.svg";
 import review_star from "../../src/assets/review_star.svg";
 import arrow_right from "../../src/assets/arrow_right.svg";
 import checkmark from "../../src/assets/checkmark.svg";
@@ -73,11 +77,15 @@ const TitlePage = () => {
   const trailExperience = {
     en: trail_experience_en,
     sk: trail_experience_sk,
+    es: trail_experience_es,
+    cs: trail_experience_cs,
   };
 
   const communityStonks = {
     en: community_stonks_en,
     sk: community_stonks_sk,
+    es: community_stonks_es,
+    cs: community_stonks_cs,
   };
 
   const testimonials = [

@@ -11,9 +11,18 @@ import i18n from "../src/i18n";
 import avatar_white from "../src/assets/avatar_white.png";
 import sk_flag from "../src/assets/flag-sk.svg";
 import gb_flag from "../src/assets/flag-gb.svg";
+import es_flag from '../src/assets/flag-es.svg';
+import cs_flag from '../src/assets/flag-cz.svg';
 import hamburger from "../src/assets/hamburger.svg";
 
 import styles from "../src/css/TitlePageNavbar.module.css";
+
+const languages = [
+  { code: 'en', name: 'English', flag: gb_flag },
+  { code: 'sk', name: 'Slovenčina', flag: sk_flag },
+  { code: 'cs', name: 'Čeština', flag: cs_flag },
+  { code: 'es', name: 'Español', flag: es_flag },
+];
 
 export default function TitlePageNavbar() {
   const [selectedLanguage, setSelectedLanguage] = useState(
@@ -27,7 +36,7 @@ export default function TitlePageNavbar() {
   const navigate = useNavigate();
 
   const getFlag = (lang) => {
-    return lang === "en" ? gb_flag : sk_flag;
+    return languages.find(language => language.code === lang)?.flag ?? gb_flag;
   };
 
   const handleLanguageChange = (lang) => {
@@ -92,6 +101,13 @@ export default function TitlePageNavbar() {
                       />
                       Slovenčina
                     </Dropdown.Item>
+                    <Dropdown.Item onClick={() => handleLanguageChange('cs')} className="d-flex align-items-center">
+                      <img src={cs_flag} width="20px" className="me-2" alt="Czech Flag" /> Czech
+                      </Dropdown.Item>
+                    <Dropdown.Item onClick={() => handleLanguageChange('es')} className="d-flex align-items-center">
+                      <img src={es_flag} width="20px" className="me-2" alt="Spanish Flag" /> Spanish
+                      </Dropdown.Item>
+                              
                   </Dropdown.Menu>
                 </Dropdown>
 

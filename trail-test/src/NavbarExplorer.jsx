@@ -12,11 +12,18 @@ import hamburger from "../src/assets/hamburger.svg";
 import profile_photo_placeholder from "../src/assets/profile_photo_placeholder.svg";
 import sk_flag from "./assets/flag-sk.svg";
 import gb_flag from "./assets/flag-gb.svg";
-import cz_flag from "./assets/flag-cz.svg";
+import cs_flag from "./assets/flag-cz.svg";
 import es_flag from "./assets/flag-es.svg";
 import avatar_white from "./assets/avatar_white.png";
 
 const cookies = new Cookies();
+
+const languages = [
+  { code: 'en', name: 'English', flag: gb_flag },
+  { code: 'sk', name: 'Slovenčina', flag: sk_flag },
+  { code: 'cs', name: 'Čeština', flag: cs_flag },
+  { code: 'es', name: 'Español', flag: es_flag },
+];
 
 function NavbarExplorer() {
   const { t } = useTranslation();
@@ -56,11 +63,7 @@ function NavbarExplorer() {
   };
 
   const getFlag = (lang) => {
-    if (lang === "en") return gb_flag;
-    if (lang === "sk") return sk_flag;
-    if (lang === "cz") return cz_flag;
-    if (lang === "es") return es_flag;
-    return gb_flag;
+    return languages.find(language => language.code === lang)?.flag ?? gb_flag;
   };
 
   const logout = () => {
@@ -198,27 +201,11 @@ function NavbarExplorer() {
             </Dropdown.Toggle>
 
             <Dropdown.Menu>
-              <Dropdown.Item onClick={() => handleLanguageChange("en")}>
-                English
-              </Dropdown.Item>
-
-              {primaryLanguage === "Slovak" && (
-                <Dropdown.Item onClick={() => handleLanguageChange("sk")}>
-                  Slovenčina
+              {languages.map(({ code, name }) => (
+                <Dropdown.Item key={code} onClick={() => handleLanguageChange(code)}>
+                  {name}
                 </Dropdown.Item>
-              )}
-
-              {primaryLanguage === "Czech" && (
-                <Dropdown.Item onClick={() => handleLanguageChange("cz")}>
-                  Čeština
-                </Dropdown.Item>
-              )}
-
-              {primaryLanguage === "Spanish" && (
-                <Dropdown.Item onClick={() => handleLanguageChange("es")}>
-                  Español
-                </Dropdown.Item>
-              )}
+              ))}
             </Dropdown.Menu>
           </Dropdown>
 
